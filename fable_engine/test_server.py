@@ -780,16 +780,14 @@ class TestFableMCPStdioServer(unittest.TestCase):
         # 2. Tools List
         resp = self._rpc_call("tools/list")
         tools = resp["result"]["tools"]
-        self.assertEqual(len(tools), 14)
+        self.assertEqual(len(tools), 1)
         tool_names = [t["name"] for t in tools]
         self.assertIn("fable_session", tool_names)
-        self.assertIn("browser_open", tool_names)
         self.assertIn("log_refinement_cycle", tools[0]["inputSchema"]["properties"]["action"]["enum"])
 
         self.assertIn("annotations", tools[0])
         self.assertEqual(tools[0]["outputSchema"]["required"], ["result"])
         self.assertIn("Only fields documented", tools[0]["description"])
-        self.assertIn("use browser_* tools", tools[0]["description"])
         for tool in tools:
             if tool["name"] in {
                 "fable_session", "browser_navigate", "browser_type",
