@@ -2,17 +2,17 @@
 
 <br/>
 
-<img src="./assets/logo-light-mode.svg" width="120" alt="Fable Mode"/>
+<img src="./assets/logo-light-mode.svg" width="120" alt="MergeLock"/>
 
-# Fable Mode
+# MergeLock
 
-<!-- mcp-name: io.github.REX-codebase/fable-mode -->
+<!-- mcp-name: io.github.REX-codebase/mergelock -->
 
-**Agents that think before they write.**
+**No proof receipt, no merge.** *(formerly Fable Mode)*
 
 <br/>
 
-<a href="https://github.com/REX-codebase/fable-mode"><img src="https://img.shields.io/badge/python-3.10%2B-black" alt="Python 3.10+"/></a>
+<a href="https://github.com/REX-codebase/mergelock"><img src="https://img.shields.io/badge/python-3.10%2B-black" alt="Python 3.10+"/></a>
 &nbsp;
 <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT"/></a>
 &nbsp;
@@ -20,7 +20,7 @@
 &nbsp;
 <img src="https://img.shields.io/badge/dependencies-0-black" alt="Zero Dependencies"/>
 &nbsp;
-<img src="https://img.shields.io/badge/tests-490%20passing-black" alt="490 tests passing"/>
+<img src="https://img.shields.io/badge/tests-511%20passing-black" alt="511 tests passing"/>
 
 <br/><br/>
 
@@ -30,7 +30,7 @@
 
 <br/>
 
-Fable Mode is an open-source control plane for AI coding agents.
+MergeLock (formerly Fable Mode) is an open-source deterministic verification and proof-receipt control plane for AI coding agents.
 
 It makes an agent deliberate, produce evidence, and survive adversarial review
 **before** it earns permission to write to your workspace. The gates are

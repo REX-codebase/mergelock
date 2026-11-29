@@ -179,10 +179,13 @@ class InstallSkillCliTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def _run_cli(self, *argv, cwd):
+        repo_root = str(Path(__file__).resolve().parents[1])
+        existing_py = os.environ.get("PYTHONPATH", "")
+        py_path = f"{repo_root}{os.pathsep}{existing_py}" if existing_py else repo_root
         return subprocess.run(
             [sys.executable, "-m", "fable_mode", *argv],
             cwd=cwd, capture_output=True, text=True, encoding="utf-8",
-            env={**os.environ, "FABLE_DISABLE_AUTO_UPDATE": "1"})
+            env={**os.environ, "PYTHONPATH": py_path, "FABLE_DISABLE_AUTO_UPDATE": "1"})
 
     def test_cli_install_skill_with_yes(self):
         result = self._run_cli("install-skill", "--yes", cwd=self.root)

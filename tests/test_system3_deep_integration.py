@@ -366,17 +366,18 @@ class TestSystem3BrokerAndAdapters(unittest.TestCase):
         self.assertIn("gpu_compute", c_missing["missing"])
 
     def test_execution_broker_system3_pre_checks(self):
+        py_cmd = Path(sys.executable).name
         with tempfile.TemporaryDirectory() as tmpdir:
             policy = BrokerPolicy(
                 workspace=Path(tmpdir),
-                allowed_executables=("python",),
+                allowed_executables=(py_cmd, sys.executable),
             )
             broker = ExecutionBroker(policy)
-            k_res = broker.check_kripke_pre_execution_invariants(["python", "-c", "print(1)"])
+            k_res = broker.check_kripke_pre_execution_invariants([py_cmd, "-c", "print(1)"])
             self.assertTrue(k_res["is_satisfied"])
             self.assertEqual(k_res["formula"], "AG(safe_execution)")
 
-            c_res = broker.validate_causal_boundaries(["python", "-c", "print(1)"])
+            c_res = broker.validate_causal_boundaries([py_cmd, "-c", "print(1)"])
             self.assertTrue(c_res["is_valid"])
             self.assertIn("dag", c_res)
 

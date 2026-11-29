@@ -41,7 +41,7 @@ class build_py(_build_py):
 setup(
     name="fable-engine",
     version="1.3.9",
-    description="Independent deterministic System 2 cognitive engine and mechanical time-lock MCP server",
+    description="MergeLock (formerly Fable Mode): deterministic proof-receipt verification and write gates for AI coding agents",
     long_description=README,
     long_description_content_type="text/markdown",
     license="MIT",
@@ -54,6 +54,7 @@ setup(
     entry_points={
         "console_scripts": [
             # Portable package-aware installer/runtime.
+            "mergelock=fable_mode.launcher:main",
             "fable-mode=fable_mode.launcher:main",
             # Legacy V1 MCP entry point.
             "fable-engine=fable_engine.server:main",
