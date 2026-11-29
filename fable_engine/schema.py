@@ -5,10 +5,6 @@ Defines the JSON Schema contract for the fable_session tool.
 
 from __future__ import annotations
 
-from fable_engine.browser import (
-    DEFAULT_BROWSER_OPEN_TIMEOUT_SECONDS,
-    MAX_BROWSER_OPEN_TIMEOUT_SECONDS,
-)
 from fable_engine.session import PHASES
 
 TOOL_SCHEMA = {
@@ -16,14 +12,14 @@ TOOL_SCHEMA = {
     "title": "Fable session, evidence, and review workflow",
     "description": (
         "Runs one Fable operation selected by `action`. Use it for Fable sessions, gates, "
-        "evidence/proofs, review rubrics, checkpoints, compression, design audits, research "
-        "scrapers, and explicitly experimental System 3 operations; use browser_* tools for "
+        "evidence/proofs, review rubrics, checkpoints, compression, "
+        "and verification operations. "
         "web-page navigation and interaction. Start stateful workflows with `create_session` "
         "and a `session_name`; later session actions reuse that name. Only fields documented "
         "for the selected action are read, and missing or invalid inputs return an `Error:` "
         "message without raising an MCP transport error. Status/list/telemetry/get/view/check "
         "operations are read-only. Create, log, record, set, advance, checkpoint, restore, "
-        "track, evaluate, register, compress/accumulate, evolve, generate, and scraper "
+        "track, evaluate, register, compress/accumulate, evolve, and verify "
         "operations can persist Fable state or artifacts. `unlock_execution` remains blocked "
         "until its time and rationale gates pass; `apply_auto_update` can replace installed "
         "Fable files. The result is action-specific human-readable text in `result`; inspect "
@@ -100,19 +96,7 @@ TOOL_SCHEMA = {
                     "cortical_list_lobes",
                     "check_auto_update",
                     "apply_auto_update",
-                    "evolve_cortex",
-                    "audit_anti_slop",
-                    "infer_design_brief",
-                    "generate_design_tokens",
-                    "generate_awwwards_scaffold",
-                    "validate_preflight_design",
-                    "list_design_archetypes",
-                    "scrape_web",
-                    "scrape_youtube",
-                    "scrape_reddit",
-                    "scrape_x",
-                    "scrape_github",
-                    "scrape_arxiv"
+                    "evolve_cortex"
                 ],
                 "description": "The Fable session action to perform."
             },
@@ -594,191 +578,3 @@ TOOL_SCHEMA = {
         "required": ["action"]
     }
 }
-
-BROWSER_TOOL_SCHEMAS = [
-    {
-        "name": "browser_open",
-        "description": "Opens a URL in the stealth agent browser using persistent local logins/profile (<=20 MB RAM ceiling). Supports local dev servers across all languages.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "url": {"type": "string", "description": "Target URL or localhost address to open."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."},
-                "timeout": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": MAX_BROWSER_OPEN_TIMEOUT_SECONDS,
-                    "default": DEFAULT_BROWSER_OPEN_TIMEOUT_SECONDS,
-                    "description": "Timeout in seconds for page load (maximum 30 seconds).",
-                }
-            },
-            "required": ["url"]
-        }
-    },
-    {
-        "name": "browser_navigate",
-        "title": "Navigate current browser session",
-        "annotations": {"title": "Navigate current browser session", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Loads `url` into an existing browser session, replacing its current document and adding a history entry. Use this instead of browser_open when continuing in a known session; if `session_id` is omitted, the active session is reused or a default session is created. It waits up to `timeout` seconds and returns the resulting URL, title, viewport, scroll position, and indexed elements; network, timeout, size, and parse failures return an error object without changing committed page state.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "url": {"type": "string", "description": "Target URL to navigate to."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."},
-                "timeout": {
-                    "type": "number",
-                    "minimum": 0,
-                    "maximum": MAX_BROWSER_OPEN_TIMEOUT_SECONDS,
-                    "default": DEFAULT_BROWSER_OPEN_TIMEOUT_SECONDS,
-                    "description": "Timeout in seconds for page load (maximum 30 seconds).",
-                }
-            },
-            "required": ["url"]
-        }
-    },
-    {
-        "name": "browser_click",
-        "title": "Activate a safe browser target",
-        "annotations": {"title": "Activate a safe browser target", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Activates an href-bearing link or submits a GET form through normal browser navigation. POST and other form methods are refused, and GET forms containing password fields are blocked to prevent credential leakage. Returns the resulting page status or a bounded error without bypassing existing navigation controls.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "element_id": {"type": "string", "description": "Stable element ID of an href-bearing link or submit control inside a safe GET form."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            },
-            "required": ["element_id"]
-        }
-    },
-    {
-        "name": "browser_type",
-        "title": "Replace text field value",
-        "annotations": {"title": "Replace text field value", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Replaces the full value of a text-like input or textarea identified by `element_id`; it does not submit the form. Use browser_press for single-key edits or activation. An omitted `session_id` targets the active/default session. Returns status `typed`, the element ID, and the supplied text; missing or non-editable elements return an error object and are not changed.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "element_id": {"type": "string", "description": "Stable element ID to type into."},
-                "text": {"type": "string", "description": "Text content to enter into element."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            },
-            "required": ["element_id", "text"]
-        }
-    },
-    {
-        "name": "browser_scroll",
-        "description": "Scrolls the page vertically by delta pixels.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "delta_y": {"type": "integer", "description": "Vertical pixel scroll offset."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            },
-            "required": ["delta_y"]
-        }
-    },
-    {
-        "name": "browser_snapshot_layers",
-        "title": "Capture layered page snapshots",
-        "annotations": {"title": "Capture layered page snapshots", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Captures up to `max_layers` PNGs from the top of the current document, one 1280x800 viewport per layer, without changing the session scroll position. Use this for multi-viewport page coverage; use browser_screenshot for only the current viewport. An omitted `session_id` targets the active/default session. Returns layer count, offsets, dimensions, and base64 PNG data; `max_layers` defaults to 3 and is capped at 10.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "max_layers": {"type": "integer", "minimum": 1, "maximum": 10, "description": "Maximum number of screen-sized viewport layers to capture (default 3)."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            }
-        }
-    },
-    {
-        "name": "browser_screenshot",
-        "title": "Capture current viewport",
-        "annotations": {"title": "Capture current viewport", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Captures one 1280x800 PNG of the current viewport without navigation or scroll changes. Use this for the visible region; use browser_snapshot_layers for multi-viewport coverage. An omitted `session_id` targets the active/default session. Returns one layer with its offset, dimensions, and base64 PNG data.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            }
-        }
-    },
-    {
-        "name": "browser_close",
-        "title": "Close browser session",
-        "annotations": {"title": "Close browser session", "readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": False},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Closes and permanently discards one in-memory browser session, including its current document and history; persistent profile cookies remain saved. Use it when that tab is no longer needed. `session_id` targets a specific session; if omitted, the active session is closed. Returns `closed`, or `not_found` without changing another session.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            }
-        }
-    },
-    {
-        "name": "browser_back",
-        "title": "Go back in browser history",
-        "annotations": {"title": "Go back in browser history", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Loads the previous history entry in the active or named browser session without adding a new history entry. Use it for history traversal rather than browser_navigate. If history is already at its first entry, it is a no-op that returns current page status. A navigation failure returns an error and preserves the history index; omitting `session_id` reuses or creates the active/default session.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            }
-        }
-    },
-    {
-        "name": "browser_forward",
-        "title": "Go forward in browser history",
-        "annotations": {"title": "Go forward in browser history", "readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
-        "outputSchema": {"type": "object", "additionalProperties": True},
-        "description": "Loads the next history entry in the active or named browser session without adding a new history entry. Use it after browser_back rather than browser_navigate. If no forward entry exists, it is a no-op that returns current page status. A navigation failure returns an error and preserves the history index; omitting `session_id` reuses or creates the active/default session.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            }
-        }
-    },
-    {
-        "name": "browser_wait",
-        "description": "Waits for a specified duration in seconds.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "seconds": {"type": "number", "minimum": 0, "maximum": 10, "description": "Seconds to wait."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            },
-            "required": ["seconds"]
-        }
-    },
-    {
-        "name": "browser_press",
-        "description": "Edits supported text controls, moves focus with Tab, or activates links with Enter.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "key": {"type": "string", "description": "Keyboard key to press (e.g. 'Enter', 'Tab')."},
-                "element_id": {"type": "string", "description": "Optional element ID target."},
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            },
-            "required": ["key"]
-        }
-    },
-    {
-        "name": "browser_reload",
-        "description": "Reloads the current page in the browser session.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "session_id": {"type": "string", "description": "Optional browser tab/session identifier."}
-            }
-        }
-    }
-]

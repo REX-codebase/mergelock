@@ -64,20 +64,6 @@ from fable_engine.actions.fleet import (
     _handle_cortical_list_lobes,
     _handle_check_auto_update,
     _handle_apply_auto_update,
-    _handle_audit_anti_slop,
-    _handle_infer_design_brief,
-    _handle_generate_design_tokens,
-    _handle_generate_awwwards_scaffold,
-    _handle_validate_preflight_design,
-    _handle_list_design_archetypes,
-)
-from fable_engine.actions.scrapers import (
-    _handle_scrape_web,
-    _handle_scrape_youtube,
-    _handle_scrape_reddit,
-    _handle_scrape_x,
-    _handle_scrape_github,
-    _handle_scrape_arxiv,
 )
 
 ACTION_DISPATCH: Dict[str, Callable[[Dict[str, Any]], str]] = {
@@ -234,33 +220,18 @@ ACTION_DISPATCH: Dict[str, Callable[[Dict[str, Any]], str]] = {
     "auto_update_check": _handle_check_auto_update,
     "apply_auto_update": _handle_apply_auto_update,
     "auto_update_apply": _handle_apply_auto_update,
-    "audit_anti_slop": _handle_audit_anti_slop,
-    "anti_slop_audit": _handle_audit_anti_slop,
-    "infer_design_brief": _handle_infer_design_brief,
-    "design_brief": _handle_infer_design_brief,
-    "generate_design_tokens": _handle_generate_design_tokens,
-    "design_tokens": _handle_generate_design_tokens,
-    "generate_awwwards_scaffold": _handle_generate_awwwards_scaffold,
-    "awwwards_scaffold": _handle_generate_awwwards_scaffold,
-    "validate_preflight_design": _handle_validate_preflight_design,
-    "preflight_design": _handle_validate_preflight_design,
-    "list_design_archetypes": _handle_list_design_archetypes,
-    "design_archetypes": _handle_list_design_archetypes,
-    "list_archetypes": _handle_list_design_archetypes,
-    "archetypes": _handle_list_design_archetypes,
-    "scrape_web": _handle_scrape_web,
-    "web_scrape": _handle_scrape_web,
-    "scrape_youtube": _handle_scrape_youtube,
-    "youtube_scrape": _handle_scrape_youtube,
-    "scrape_reddit": _handle_scrape_reddit,
-    "reddit_scrape": _handle_scrape_reddit,
-    "scrape_x": _handle_scrape_x,
-    "x_scrape": _handle_scrape_x,
-    "twitter_scrape": _handle_scrape_x,
-    "scrape_github": _handle_scrape_github,
-    "github_scrape": _handle_scrape_github,
-    "scrape_arxiv": _handle_scrape_arxiv,
-    "arxiv_scrape": _handle_scrape_arxiv,
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

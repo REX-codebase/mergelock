@@ -20,7 +20,7 @@
 &nbsp;
 <img src="https://img.shields.io/badge/dependencies-0-black" alt="Zero Dependencies"/>
 &nbsp;
-<img src="https://img.shields.io/badge/tests-511%20passing-black" alt="511 tests passing"/>
+<img src="https://img.shields.io/badge/tests-437%20passing-black" alt="437 tests passing"/>
 
 <br/><br/>
 
