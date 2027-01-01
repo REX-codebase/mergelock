@@ -163,49 +163,14 @@ Want a second pair of eyes before the bolt slides open? Turn on the optional rev
 
 ## Demos
 
-Two recordings live as GitHub `user-attachments`. Swap the placeholders below for your uploaded attachment URLs so GitHub renders them as inline video players.
+**KERR // ORRERY** — one self-contained HTML file. Raw WebGL, zero libraries, zero external assets, zero build step. Built under MergeLock gates: 7 renders rejected before final, 2 bugs caught, 10/10 red-team probes passed.
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="left">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-kerr-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/demo-kerr-light.svg" />
-        <img alt="KERR // ORRERY — WebGL demo video placeholder" src="./assets/demo-kerr-light.svg" width="100%" />
-      </picture>
-      <br />
-      <strong>KERR // ORRERY</strong> · WebGL demo<br />
-      <sub><code>[REPLACE_WITH_KERR_ORRERY_VIDEO_URL]</code></sub>
-    </td>
-    <td width="50%" valign="top" align="left">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-overview-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/demo-overview-light.svg" />
-        <img alt="Fable Mode overview video placeholder" src="./assets/demo-overview-light.svg" width="100%" />
-      </picture>
-      <br />
-      <strong>Fable Mode Overview</strong> · Walkthrough<br />
-      <sub><code>[REPLACE_WITH_FABLE_MODE_OVERVIEW_VIDEO_URL]</code></sub>
-    </td>
-  </tr>
-</table>
+https://github.com/user-attachments/assets/8287bbfe-e3ee-4dcf-ba0f-f9ff22ae79bd
 
-<details>
-<summary><strong>Paste-ready embed block for GitHub user-attachments</strong></summary>
+**Fable Mode overview** — the gates in motion.
 
-<br />
+https://github.com/user-attachments/assets/27f4f8a2-b1bb-4398-a08c-bc9fd93d69d7
 
-On github.com, drop bare `user-attachments` MP4 links onto their own lines — GitHub turns them into native inline players automatically:
-
-```markdown
-<!-- KERR // ORRERY (WebGL demo) -->
-[REPLACE_WITH_KERR_ORRERY_VIDEO_URL]
-
-<!-- Fable Mode overview -->
-[REPLACE_WITH_FABLE_MODE_OVERVIEW_VIDEO_URL]
-```
-
-</details>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
