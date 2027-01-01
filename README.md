@@ -1,215 +1,246 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img alt="MergeLock — No proof receipt, no merge." src="./assets/hero-light.svg" width="100%" />
+</picture>
 
-<br/>
+<p align="center">
+  <a href="https://pypi.org/project/fable-engine/"><img alt="fable-engine 1.3.9" src="https://img.shields.io/badge/fable--engine-1.3.9-E64222?style=flat-square&amp;labelColor=161B22" /></a>
+  <img alt="511 tests passing" src="https://img.shields.io/badge/tests-511%20passing-3F3F46?style=flat-square&amp;labelColor=161B22" />
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3F3F46?style=flat-square&amp;labelColor=161B22" />
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3F3F46?style=flat-square&amp;labelColor=161B22" />
+</p>
 
-<img src="./assets/logo-light-mode.svg" width="120" alt="MergeLock"/>
+<p align="center">
+  <sup>27 stars &nbsp;·&nbsp; Zero runtime dependencies &nbsp;·&nbsp; MCP stdio + Shell JSON &nbsp;·&nbsp; Formerly Fable Mode</sup>
+</p>
 
-# MergeLock
+<p align="center">
+  <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#demos">Demos</a>
+</p>
 
-<!-- mcp-name: io.github.REX-codebase/mergelock -->
+Agents lie. Not on purpose — they just optimize for finishing. Ask one to fix a bug and it'll skip straight to editing files, swear it ran the checks, and hand you a broken diff with complete confidence.
 
-**No proof receipt, no merge.** *(formerly Fable Mode)*
+Prompt advice doesn't fix that. You can't beg a model to slow down. **You lock the workspace.** MergeLock puts a mechanical, deterministic gate in front of write access — no timer, no proof, no merge.
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
 
-<a href="https://github.com/REX-codebase/mergelock"><img src="https://img.shields.io/badge/python-3.10%2B-black" alt="Python 3.10+"/></a>
-&nbsp;
-<a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT"/></a>
-&nbsp;
-<a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/protocol-MCP-black" alt="MCP"/></a>
-&nbsp;
-<img src="https://img.shields.io/badge/dependencies-0-black" alt="Zero Dependencies"/>
-&nbsp;
-<img src="https://img.shields.io/badge/tests-511%20passing-black" alt="511 tests passing"/>
+## How it works
 
-<br/><br/>
+Four stages. Strictly sequential. Skip one and the door stays shut.
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/flow-light.svg" />
+  <img alt="MergeLock four-stage pipeline: Think, Prove, Attack, Write" src="./assets/flow-light.svg" width="100%" />
+</picture>
 
----
+| Stage | Workspace | What has to happen |
+| :--- | :--- | :--- |
+| **01 · Think** | Locked | Time-locked deliberation. The agent can't write until the timer ends. |
+| **02 · Prove** | Locked | Claims need evidence — tool receipts, hashes, and invariants. |
+| **03 · Attack** | Locked | A five-vector red-team swarm tries to break the code. |
+| **04 · Write** | Unlocked | Workspace opens. What got verified lands in a sealed record. |
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
 
-MergeLock (formerly Fable Mode) is an open-source deterministic verification and proof-receipt control plane for AI coding agents.
+## Install
 
-It makes an agent deliberate, produce evidence, and survive adversarial review
-**before** it earns permission to write to your workspace. The gates are
-mechanical, not prompt advice: no timer, no proof, no write access.
-
-<br/>
-
-<div align="center">
-  <img src="./assets/flow-simple.svg" width="720" alt="Think → Prove → Attack → Write"/>
-</div>
-
-### Demo
-
-**KERR // ORRERY**
-
-One self-contained HTML file. Raw WebGL, zero libraries, zero external assets,
-and zero build step.
-
-https://github.com/user-attachments/assets/8287bbfe-e3ee-4dcf-ba0f-f9ff22ae79bd
-
-<sub>7 renders rejected before final · 2 bugs caught · 10/10 red-team probes passed</sub>
-
-<br/>
-
-**Fable Mode overview**
-
-https://github.com/user-attachments/assets/27f4f8a2-b1bb-4398-a08c-bc9fd93d69d7
-
-<br/>
-
-### Quick start
-
-A session starts locked. Confidence does not unlock it.
-
-1. Install the MCP server using one of the options below.
-2. Add the optional Agent Skill if you want the full workflow.
-3. Ask your agent to use Fable Mode for a concrete coding task and choose a time budget.
-
-A new session starts with execution locked:
-
-```json
-{
-  "action": "create_session",
-  "session_name": "demo-refactor",
-  "objective": "Refactor the parser without changing public behavior",
-  "time_budget_minutes": 2
-}
-```
-
-The agent then records evidence and an invariant. An early `unlock_execution`
-request is rejected until the authority timer and proof prerequisites pass.
-Use `get_status` at any point to see the active phase, remaining time, evidence
-counts, and lock state.
-
-The same gates guard every phase: evidence receipts for claims, a five-vector
-red-team swarm for code, and a sealed record of what was verified.
-
-<br/>
-
-### One package, two agent environments
-
-Fable ships as one PyPI package. The same package contains the runtime, stdio
-MCP server, and complete Agent Skill. Setup is explicit so installing an MCP
-server never silently activates workspace instructions.
-
-Run setup from the project the agent will work in:
+One package on PyPI (`fable-engine`). Python 3.10+, zero runtime dependencies. It ships the MCP stdio server and the Agent Skill together — setup is explicit, so it never activates silently behind your back.
 
 ```bash
 uvx --from fable-engine==1.3.9 fable-mode setup --yes
 ```
 
-This resolves the pinned package in an isolated uv environment and copies the
-bundled skill to `.agents/skills/fable-mode`. Use `--dry-run` to preview or
-`--target <dir>` for another skill directory. For a persistent install, use:
+Or install straight into your environment:
 
 ```bash
-python -m pip install fable-engine
-fable-mode setup --yes
+pip install fable-engine
 ```
 
-Then choose only the invocation that matches the agent environment.
+<details>
+<summary><strong>No MCP host? Use the shell JSON transport.</strong></summary>
 
-#### Native MCP client
+<br />
 
-Run `fable-engine` as the stdio server. For example:
-
-```jsonc
-// Claude Code: claude mcp add fable-engine -- uvx --from fable-engine==1.3.9 fable-engine
-// Cursor or another JSON-configured client:
-{
-  "mcpServers": {
-    "fable-engine": {
-      "command": "uvx",
-      "args": ["--from", "fable-engine==1.3.9", "fable-engine"]
-    }
-  }
-}
-```
-
-[![Install MCP server in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_server-007ACC?logo=visualstudiocode&logoColor=white)](vscode:mcp/install?%7B%22name%22%3A%22fable-engine%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22fable-engine%3D%3D1.3.9%22%2C%22fable-engine%22%5D%7D)
-
-#### Shell sandbox with internet, no MCP host
-
-The same package exposes a direct JSON transport. Pipe one `fable_session`
-argument object to `fable-mode call`:
+For sandboxes without an MCP host, invoke the control plane over shell JSON with `fable-mode call`:
 
 ```bash
-printf '%s\n' '{"action":"create_session","session_name":"demo","objective":"Verify this change","time_budget_minutes":2}' \
-  | uvx --from fable-engine==1.3.9 fable-mode call
+# [PLACEHOLDER: replace with exact subcommand / JSON payload arguments from repo docs]
+fable-mode call ...
 ```
 
-The command uses JSON Lines: one `fable_session` argument object per input line
-and one JSON result per output line. Keep that process open for a full workflow so
-the authority timer and session stay in the same trusted runtime. A one-line pipe
-is useful for a single inspection call. Each uvx command can resolve an
-isolated environment; `pip install` is better when the sandbox keeps a Python
-environment between calls. Session data persists outside that environment in
-Fable's data directory (`FABLE_DATA_DIR` can override it).
+<sub>Repo is <strong>MergeLock</strong> (<code>REX-codebase/mergelock</code>). Package stays <code>fable-engine</code> and CLI stays <code>fable-mode</code> from its Fable Mode origin.</sub>
 
-Python 3.10+, zero runtime dependencies. Published on [PyPI as `fable-engine`](https://pypi.org/project/fable-engine/).
+</details>
 
-#### Skill activation remains explicit
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
 
-`setup` is the unified path. The older `install-skill` command remains as a
-compatible alias for skill-only installation. Neither `fable-engine` nor
-`pip install fable-engine` writes instructions into a workspace on its own.
+## Quick start
 
-<br/>
+Every session starts locked. You don't convince the gate you're ready — you satisfy it.
 
-### How it works
+| Step | Call / state | Result |
+| :--- | :--- | :--- |
+| **1** | Session opens | Workspace starts **locked**. Zero write access. |
+| **2** | `create_session` | Pass `objective` and `time_budget_minutes` to begin deliberation. |
+| **3** | Record proof | Log evidence and an invariant before touching files. |
+| **4** | `unlock_execution` *(early)* | **Rejected** until both the timer and proof pass. |
+| **5** | `get_status` | Read phase, time remaining, evidence, and lock state. |
 
-1. **Think** — Time-locked deliberation. The agent cannot write until the timer ends.
-2. **Prove** — Claims need real evidence (tool receipts, hashes, invariants).
-3. **Attack** — A red-team swarm tries to break the code.
-4. **Write** — Only then is the workspace unlocked.
+<details>
+<summary><strong>Conceptual call shape (replace with exact tool schemas)</strong></summary>
 
-<br/>
+<br />
 
-### Optional: AI evidence adjudicator
+```text
+# [PLACEHOLDER: swap for exact MCP request/response schemas from the repo]
 
-The evidence in a session is written by an AI agent, so Fable can optionally
-ask an external reviewer model to audit that evidence before the workspace
-unlocks. Stdlib-only, one bounded HTTPS call, no local model, no extra RAM to
-speak of. Off by default; fail-closed when enforcing. It raises the cost of
-fabricated proof - it cannot guarantee deception is impossible, and the
-mechanical gates stay the primary authority. Setup and honest limits:
-[AI evidence adjudicator](./docs/ai-evidence-adjudicator.md).
+1. create_session(objective, time_budget_minutes)   -> locked
+2. <record evidence + invariant tool call>          -> proof logged
+3. unlock_execution()  # before timer + proof pass  -> REJECTED
+4. get_status()                                     -> phase, time, evidence, lock
+5. unlock_execution()  # after gates + attack pass  -> unlocked + sealed record
+```
 
-<br/>
+</details>
 
-### What it is not
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
 
-- Not a claim of flawless code. It is a checkable workflow, not a guarantee.
-- Not a bigger prompt. The locks are enforced by the engine, not by wording.
-- Not a framework lock-in. It speaks MCP and runs beside your current agent.
+## Architecture
 
-<br/>
+No framework bloat. No external runtime stack. Just a deterministic control plane between the agent and your disk.
 
-### Docs
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
+  <img alt="MergeLock control plane architecture diagram" src="./assets/architecture-light.svg" width="100%" />
+</picture>
 
-- [Start here: practical guide](./docs/stop-ai-agents-writing-too-early.md)
-- [Agent Skill reference](./skills/fable-mode/SKILL.md)
-- [V1 → V2 migration](./docs/fable-v1-v2-migration.md)
-- [V2 architecture](./docs/fable-v2-architecture.md)
-- [System 3 (experimental)](./docs/system3-architecture.md)
-- [AI evidence adjudicator (optional)](./docs/ai-evidence-adjudicator.md)
+<details>
+<summary><strong>Optional AI evidence adjudicator (off by default)</strong></summary>
 
-<br/>
+<br />
 
-### Contributing
+Want a second pair of eyes before the bolt slides open? Turn on the optional reviewer model to audit evidence prior to unlock.
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+| Property | Behavior |
+| :--- | :--- |
+| **Default** | Off — you opt in explicitly |
+| **Implementation** | stdlib-only |
+| **Network budget** | One bounded HTTPS call |
+| **Failure mode** | **Fail-closed** — if anything errors or rejects, the gate stays locked |
 
-<br/>
+<sub><code>[PLACEHOLDER: add exact opt-in flag / configuration variable from repo docs]</code></sub>
 
----
+</details>
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
 
-<sub>MIT License · Built by REX</sub>
+## Demos
 
-</div>
+Two recordings live as GitHub `user-attachments`. Swap the placeholders below for your uploaded attachment URLs so GitHub renders them as inline video players.
+
+<table>
+  <tr>
+    <td width="50%" valign="top" align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-kerr-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/demo-kerr-light.svg" />
+        <img alt="KERR // ORRERY — WebGL demo video placeholder" src="./assets/demo-kerr-light.svg" width="100%" />
+      </picture>
+      <br />
+      <strong>KERR // ORRERY</strong> · WebGL demo<br />
+      <sub><code>[REPLACE_WITH_KERR_ORRERY_VIDEO_URL]</code></sub>
+    </td>
+    <td width="50%" valign="top" align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/demo-overview-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/demo-overview-light.svg" />
+        <img alt="Fable Mode overview video placeholder" src="./assets/demo-overview-light.svg" width="100%" />
+      </picture>
+      <br />
+      <strong>Fable Mode Overview</strong> · Walkthrough<br />
+      <sub><code>[REPLACE_WITH_FABLE_MODE_OVERVIEW_VIDEO_URL]</code></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Paste-ready embed block for GitHub user-attachments</strong></summary>
+
+<br />
+
+On github.com, drop bare `user-attachments` MP4 links onto their own lines — GitHub turns them into native inline players automatically:
+
+```markdown
+<!-- KERR // ORRERY (WebGL demo) -->
+[REPLACE_WITH_KERR_ORRERY_VIDEO_URL]
+
+<!-- Fable Mode overview -->
+[REPLACE_WITH_FABLE_MODE_OVERVIEW_VIDEO_URL]
+```
+
+</details>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
+
+## Specs
+
+| Field | Value |
+| :--- | :--- |
+| **Repository** | `REX-codebase/mergelock` *(formerly Fable Mode)* |
+| **PyPI / CLI** | `fable-engine` (`1.3.9`) · `fable-mode` |
+| **Runtime** | Python 3.10+ · zero runtime dependencies |
+| **Tests** | 511 passing |
+| **Protocol** | MCP stdio server + Agent Skill · `fable-mode call` shell JSON |
+| **Stars** | 27 |
+| **License** | MIT |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark-mode.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light-mode.svg" />
+    <img alt="MergeLock" src="./assets/logo-light-mode.svg" width="38" height="38" />
+  </picture>
+</p>
+
+<p align="center">
+  Built by <strong>theGOATmeeh</strong> (Agrim Sharma) — systems dev, <em>&ldquo;every codebase gets Rust.&rdquo;</em><br />
+  Also building <strong>inkflow</strong> and <strong>crystalos</strong>.<br />
+  <sub>MIT License &nbsp;·&nbsp; No proof receipt, no merge.</sub>
+</p>

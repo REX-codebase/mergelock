@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" aria-hidden="true">
+  <defs>
+    <linearGradient id="div_l_dark" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="580" y2="0">
+      <stop offset="0%" stop-color="#F5F5F7" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#F5F5F7" stop-opacity="0.13"/>
+      <stop offset="94%" stop-color="#F5F5F7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0.13"/>
+    </linearGradient>
+    <linearGradient id="div_r_dark" gradientUnits="userSpaceOnUse" x1="620" y1="0" x2="1180" y2="0">
+      <stop offset="0%" stop-color="#F5F5F7" stop-opacity="0.13"/>
+      <stop offset="6%" stop-color="#F5F5F7" stop-opacity="0.34"/>
+      <stop offset="82%" stop-color="#F5F5F7" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="13.4" width="560" height="1.2" fill="url(#div_l_dark)"/>
+  <rect x="620" y="13.4" width="560" height="1.2" fill="url(#div_r_dark)"/>
+  <circle cx="600" cy="14" r="10.5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.1"/>
+  <circle cx="600" cy="14" r="3" fill="#E64222"/>
+</svg>
